@@ -1,0 +1,122 @@
+<div class="game-wrapper">
+  <h1 class="game-title">TETRIS</h1>
+
+  <div class="game-layout">
+
+    <!-- Left Panel: Score Stats -->
+    <div class="panel left-panel">
+      <div class="stat-box">
+        <div class="stat-label">SCORE</div>
+        <div class="stat-value">{{ score }}</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">LEVEL</div>
+        <div class="stat-value">{{ level }}</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">LINES</div>
+        <div class="stat-value">{{ lines }}</div>
+      </div>
+    </div>
+
+    <!-- Center: Game Board -->
+    <div class="board-wrapper">
+      <div class="board">
+        <div class="board-row" *ngFor="let row of displayBoard; trackBy: trackByIndex">
+          <div
+            class="cell"
+            *ngFor="let cell of row; trackBy: trackByIndex"
+            [class.filled]="cell !== '' && cell !== 'ghost'"
+            [class.ghost]="cell === 'ghost'"
+            [style.background-color]="cell !== '' && cell !== 'ghost' ? cell : null"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Start Screen -->
+      <div class="overlay" *ngIf="!gameStarted && !gameOver">
+        <div class="overlay-box">
+          <div class="overlay-title">TETRIS</div>
+          <div class="overlay-controls">
+            <p>← → &nbsp; Move</p>
+            <p>↑ &nbsp;&nbsp;&nbsp;&nbsp; Rotate</p>
+            <p>↓ &nbsp;&nbsp;&nbsp;&nbsp; Soft Drop</p>
+            <p>SPC &nbsp; Hard Drop</p>
+            <p>P &nbsp;&nbsp;&nbsp;&nbsp; Pause</p>
+          </div>
+          <button class="btn-primary" (click)="startGame()">START GAME</button>
+        </div>
+      </div>
+
+      <!-- Game Over Screen -->
+      <div class="overlay" *ngIf="gameOver">
+        <div class="overlay-box">
+          <div class="overlay-title game-over-title">GAME OVER</div>
+          <div class="final-score-value">{{ score }}</div>
+          <div class="final-score-label">POINTS</div>
+          <button class="btn-primary" (click)="startGame()">PLAY AGAIN</button>
+        </div>
+      </div>
+
+      <!-- Pause Screen -->
+      <div class="overlay" *ngIf="paused && !gameOver">
+        <div class="overlay-box">
+          <div class="overlay-title">PAUSED</div>
+          <button class="btn-primary" (click)="togglePause()">RESUME</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel: Next Piece + Controls -->
+    <div class="panel right-panel">
+      <div class="next-box">
+        <div class="stat-label">NEXT</div>
+        <div class="next-grid">
+          <div class="next-row" *ngFor="let row of nextPieceBoard; trackBy: trackByIndex">
+            <div
+              class="next-cell"
+              *ngFor="let cell of row; trackBy: trackByIndex"
+              [class.filled]="!!cell"
+              [style.background-color]="cell || null"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-box">
+        <div class="stat-label" style="margin-bottom: 10px">CONTROLS</div>
+        <div class="ctrl-row">
+          <span class="key-badge">← →</span><span class="ctrl-label">Move</span>
+        </div>
+        <div class="ctrl-row">
+          <span class="key-badge">↑</span><span class="ctrl-label">Rotate</span>
+        </div>
+        <div class="ctrl-row">
+          <span class="key-badge">↓</span><span class="ctrl-label">Soft Drop</span>
+        </div>
+        <div class="ctrl-row">
+          <span class="key-badge">SPC</span><span class="ctrl-label">Hard Drop</span>
+        </div>
+        <div class="ctrl-row">
+          <span class="key-badge">P</span><span class="ctrl-label">Pause</span>
+        </div>
+      </div>
+
+      <!-- Mobile Buttons -->
+      <div class="mobile-controls">
+        <div class="mobile-row">
+          <button class="mobile-btn" (click)="rotate()">↑</button>
+        </div>
+        <div class="mobile-row">
+          <button class="mobile-btn" (click)="moveHorizontal(-1)">←</button>
+          <button class="mobile-btn" (click)="softDrop()">↓</button>
+          <button class="mobile-btn" (click)="moveHorizontal(1)">→</button>
+        </div>
+        <div class="mobile-row">
+          <button class="mobile-btn hard-drop-btn" (click)="hardDrop()">DROP</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
